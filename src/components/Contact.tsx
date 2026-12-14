@@ -1,6 +1,9 @@
 export function Contact() {
   return (
-    <section id="contact" className="relative overflow-hidden bg-ink-soft px-6 py-24 text-white md:px-8 md:py-32">
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-ink-soft px-6 py-20 text-white md:px-8 md:py-28"
+    >
       <div
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{
@@ -14,15 +17,16 @@ export function Contact() {
             Next step
           </p>
           <h2 className="mt-4 font-display text-3xl font-bold leading-tight md:text-5xl">
-            Ready to own the software your process deserves?
+            You already started the conversation. Let&apos;s make it concrete.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-mist/75">
-            Tell us how you operate today. We&apos;ll show where custom reporting, AI
-            automation, and dedicated engineering unlock the most leverage.
+            Reply to the email, book the follow-up, or write us directly. Bring the systems
+            you use today — we&apos;ll show what reporting, automation, and custom software
+            look like for your operation.
           </p>
         </div>
         <a
-          href="mailto:info@karmaops.co"
+          href="mailto:info@karmaops.co?subject=Fuel%20distributor%20follow-up"
           className="shrink-0 rounded-md bg-signal px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-signal-deep"
         >
           Email info@karmaops.co

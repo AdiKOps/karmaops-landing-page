@@ -15,14 +15,18 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "KarmaOps — Own software built for your operations",
+  title: "KarmaOps — Custom software & AI for fuel distributors",
   description:
-    "AI automations, reporting, analytics, and custom software that connects your fuel ops stack. Stop renting generic SaaS — own tools shaped to your process.",
+    "Reporting, AI automations, and custom software that connect your fuel stack to your process. Built for distributors who arrive ready to see what they get.",
   metadataBase: new URL("https://karmaops.co"),
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/favicon.svg",
+  },
   openGraph: {
-    title: "KarmaOps — Own software built for your operations",
+    title: "KarmaOps — Custom software & AI for fuel distributors",
     description:
-      "Field-first engineering for fuel distributors and marketers. Connect ERP, tank monitoring, telematics, dispatch, and more into one custom stack.",
+      "See exactly what you get: reporting, multi-department AI automations, connected systems, and software you own — built for fuel distribution.",
     url: "https://karmaops.co",
     siteName: "KarmaOps",
     type: "website",

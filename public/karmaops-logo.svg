@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" role="img" aria-label="KarmaOps">
+  <title>KarmaOps</title>
+  <text
+    x="0"
+    y="72"
+    font-family="Arial Black, Helvetica Neue, Arial, sans-serif"
+    font-size="72"
+    font-weight="900"
+    letter-spacing="-1.5"
+  >
+    <tspan fill="#0B3D91">Karma</tspan><tspan fill="#F5A623">Ops</tspan>
+  </text>
+</svg>
