@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0c1520;
+  --ink-soft: #152433;
+  --slate: #243447;
+  --mist: #d7dee8;
+  --paper: #eef2f6;
+  --signal: #f0a202;
+  --signal-deep: #c98400;
+  --teal: #2f9e9a;
+  --foreground: #0c1520;
+  --muted: #5a6b7d;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-slate: var(--slate);
+  --color-mist: var(--mist);
+  --color-paper: var(--paper);
+  --color-signal: var(--signal);
+  --color-signal-deep: var(--signal-deep);
+  --color-teal: var(--teal);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --font-display: var(--font-syne);
+  --font-sans: var(--font-source);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--foreground);
+  font-family: var(--font-source), "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--signal) 45%, white);
+  color: var(--ink);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(215, 222, 232, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(215, 222, 232, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, black 20%, transparent 75%);
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 50% 40% at 75% 35%, rgba(240, 162, 2, 0.22), transparent 60%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(47, 158, 154, 0.18), transparent 55%),
+    linear-gradient(160deg, #0c1520 0%, #152433 48%, #1a2f3f 100%);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-node {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rise-delay-1 {
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-rise-delay-3 {
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.animate-draw {
+  stroke-dasharray: 240;
+  animation: draw-line 1.8s ease-out 0.4s both;
+}
+
+.animate-node {
+  animation: pulse-node 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-delay-1,
+  .animate-rise-delay-2,
+  .animate-rise-delay-3,
+  .animate-draw,
+  .animate-node,
+  .animate-drift {
+    animation: none;
+  }
+}
