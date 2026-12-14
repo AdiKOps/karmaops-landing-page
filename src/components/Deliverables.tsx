@@ -39,9 +39,19 @@ const items = [
   },
 ];
 
+function lineStyle(local: number, start: number, end: number) {
+  const t = Math.min(1, Math.max(0, (local - start) / (end - start)));
+  const eased = 1 - Math.pow(1 - t, 2);
+  return {
+    opacity: eased,
+    transform: `translateY(${(1 - eased) * 28}px)`,
+  };
+}
+
 export function Deliverables() {
   const trackRef = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
+  const [local, setLocal] = useState(0.2);
   const active = items[index] ?? items[0];
   const Visual = active.Visual;
 
@@ -57,12 +67,14 @@ export function Deliverables() {
       const scrollable = Math.max(track.offsetHeight - window.innerHeight, 1);
       const scrolled = Math.min(Math.max(-rect.top, 0), scrollable);
       const progress = scrolled / scrollable;
-      const next = Math.min(
-        items.length - 1,
-        Math.max(0, Math.floor(progress * items.length)),
-      );
-      const pinned = progress >= 0.98 ? items.length - 1 : next;
+      const scaled = progress * items.length;
+      const next = Math.min(items.length - 1, Math.max(0, Math.floor(scaled)));
+      const within = Math.min(1, Math.max(0, scaled - next));
+      const pinned = progress >= 0.985 ? items.length - 1 : next;
+      const localProgress = progress >= 0.985 ? 1 : within;
+
       setIndex((current) => (current === pinned ? current : pinned));
+      setLocal(localProgress);
     };
 
     const onScroll = () => {
@@ -117,8 +129,8 @@ export function Deliverables() {
         </div>
       </div>
 
-      {/* Desktop: sticky stage — text left (always visible), graphic right */}
-      <div className="hidden lg:block lg:h-[360vh]">
+      {/* Desktop: sticky + teleprompter text */}
+      <div className="hidden lg:block lg:h-[380vh]">
         <div className="sticky top-[3.75rem] h-[calc(100svh-3.75rem)] min-h-[640px]">
           <div className="mx-auto flex h-full w-full max-w-6xl flex-col px-8 pb-8 pt-12">
             <header className="shrink-0">
@@ -133,7 +145,6 @@ export function Deliverables() {
             </header>
 
             <div className="mt-8 grid min-h-0 flex-1 grid-cols-12 items-stretch gap-10 xl:gap-14">
-              {/* LEFT: step rail + full copy — never buried under the fold */}
               <div className="col-span-5 flex min-h-0 flex-col">
                 <nav className="flex shrink-0 gap-2" aria-label="What you get">
                   {items.map((item, i) => {
@@ -142,7 +153,10 @@ export function Deliverables() {
                       <button
                         key={item.title}
                         type="button"
-                        onClick={() => setIndex(i)}
+                        onClick={() => {
+                          setIndex(i);
+                          setLocal(1);
+                        }}
                         aria-current={isActive}
                         className={`type-mono-label rounded-md px-3 py-2 transition-colors ${
                           isActive
@@ -156,20 +170,32 @@ export function Deliverables() {
                   })}
                 </nav>
 
-                <div
-                  key={active.title}
-                  className="animate-rise mt-6 flex min-h-0 flex-1 flex-col"
-                >
-                  <p className="type-mono-label text-signal">
-                    {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+                <div className="teleprompter mt-6 flex min-h-0 flex-1 flex-col overflow-hidden">
+                  <p
+                    className="type-mono-label text-signal will-change-transform"
+                    style={lineStyle(local, 0, 0.18)}
+                  >
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(items.length).padStart(2, "0")}
                   </p>
-                  <h3 className="mt-3 font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink xl:text-[2rem]">
+                  <h3
+                    className="mt-3 font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink will-change-transform xl:text-[2rem]"
+                    style={lineStyle(local, 0.05, 0.28)}
+                  >
                     {active.title}
                   </h3>
-                  <p className="mt-4 text-lg font-medium leading-snug text-ink">
+                  <p
+                    className="mt-4 text-lg font-medium leading-snug text-ink will-change-transform"
+                    style={lineStyle(local, 0.18, 0.42)}
+                  >
                     {active.pitch}
                   </p>
-                  <p className="type-body mt-4 max-w-md text-muted">{active.body}</p>
+                  <p
+                    className="type-body mt-4 max-w-md text-muted will-change-transform"
+                    style={lineStyle(local, 0.32, 0.62)}
+                  >
+                    {active.body}
+                  </p>
 
                   <div className="mt-auto flex gap-2 pt-8">
                     {items.map((item, i) => (
@@ -184,19 +210,15 @@ export function Deliverables() {
                 </div>
               </div>
 
-              {/* RIGHT: graphic only — sized to the stage */}
               <div className="col-span-7 flex min-h-0 flex-col">
                 <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-ink/10 bg-[#e8eef4] p-6 xl:p-8">
                   <div
-                    key={`visual-${active.title}`}
-                    className="animate-rise w-full max-w-xl"
+                    className="w-full max-w-xl will-change-transform"
+                    style={lineStyle(Math.max(local, 0.15), 0.08, 0.35)}
                   >
                     <Visual />
                   </div>
                 </div>
-                <p className="mt-3 type-nav text-ink/45">
-                  Scroll to move through each deliverable
-                </p>
               </div>
             </div>
           </div>
