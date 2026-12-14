@@ -82,7 +82,7 @@ export function Deliverables() {
 
   return (
     <section ref={trackRef} id="what-you-get" className="relative bg-paper">
-      {/* Mobile / tablet */}
+      {/* Mobile / tablet: stacked */}
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 md:px-8 md:py-20 lg:hidden">
         <p className="type-eyebrow text-teal">If you landed here from our team</p>
         <h2 className="type-display mt-4 max-w-3xl text-ink">
@@ -93,7 +93,7 @@ export function Deliverables() {
           hands — and why distributors stay.
         </p>
 
-        <div className="mt-12 space-y-12">
+        <div className="mt-12 space-y-14">
           {items.map((item, i) => {
             const StepVisual = item.Visual;
             return (
@@ -103,7 +103,7 @@ export function Deliverables() {
                     {String(i + 1).padStart(2, "0")}
                   </p>
                   <h3 className="type-title mt-2 text-ink">{item.title}</h3>
-                  <p className="mt-2 text-base font-medium leading-snug text-ink/80">
+                  <p className="mt-2 text-base font-medium leading-snug text-ink/85">
                     {item.pitch}
                   </p>
                   <p className="type-body mt-3 text-muted">{item.body}</p>
@@ -117,91 +117,86 @@ export function Deliverables() {
         </div>
       </div>
 
-      {/* Desktop: scroll-driven sticky */}
+      {/* Desktop: sticky stage — text left (always visible), graphic right */}
       <div className="hidden lg:block lg:h-[360vh]">
-        <div className="sticky top-[3.75rem] flex h-[calc(100svh-3.75rem)] min-h-[640px] items-start overflow-y-auto">
-          <div className="mx-auto flex w-full max-w-6xl flex-col justify-start px-8 pb-12 pt-14">
-            <p className="type-eyebrow text-teal">If you landed here from our team</p>
-            <h2 className="type-display mt-3 max-w-3xl pt-1 text-ink">
-              Here is what you are getting.
-            </h2>
-            <p className="type-lede mt-4 max-w-2xl text-muted">
-              You already run a unique process. Here is exactly what KarmaOps puts in
-              your hands — and why distributors stay.
-            </p>
+        <div className="sticky top-[3.75rem] h-[calc(100svh-3.75rem)] min-h-[640px]">
+          <div className="mx-auto flex h-full w-full max-w-6xl flex-col px-8 pb-8 pt-12">
+            <header className="shrink-0">
+              <p className="type-eyebrow text-teal">If you landed here from our team</p>
+              <h2 className="type-display mt-3 max-w-3xl text-ink">
+                Here is what you are getting.
+              </h2>
+              <p className="type-lede mt-3 max-w-2xl text-muted">
+                You already run a unique process. Here is exactly what KarmaOps puts in
+                your hands — and why distributors stay.
+              </p>
+            </header>
 
-            <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 xl:gap-12">
-              <div className="lg:col-span-5">
-                <ol className="space-y-3">
+            <div className="mt-8 grid min-h-0 flex-1 grid-cols-12 items-stretch gap-10 xl:gap-14">
+              {/* LEFT: step rail + full copy — never buried under the fold */}
+              <div className="col-span-5 flex min-h-0 flex-col">
+                <nav className="flex shrink-0 gap-2" aria-label="What you get">
                   {items.map((item, i) => {
                     const isActive = i === index;
                     return (
-                      <li key={item.title}>
-                        <button
-                          type="button"
-                          onClick={() => setIndex(i)}
-                          className={`w-full rounded-lg border px-4 py-3.5 text-left transition-colors ${
-                            isActive
-                              ? "border-signal bg-ink shadow-sm"
-                              : "border-ink/15 bg-white text-ink hover:border-ink/30"
-                          }`}
-                        >
-                          <span
-                            className={`type-mono-label ${
-                              isActive ? "text-signal" : "text-signal-deep"
-                            }`}
-                          >
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span
-                            className={`mt-1 block font-display text-lg font-semibold tracking-[-0.02em] ${
-                              isActive ? "text-white" : "text-ink"
-                            }`}
-                          >
-                            {item.title}
-                          </span>
-                          <span
-                            className={`mt-1.5 block text-sm leading-snug ${
-                              isActive ? "text-white/75" : "text-muted"
-                            }`}
-                          >
-                            {item.pitch}
-                          </span>
-                        </button>
-                      </li>
+                      <button
+                        key={item.title}
+                        type="button"
+                        onClick={() => setIndex(i)}
+                        aria-current={isActive}
+                        className={`type-mono-label rounded-md px-3 py-2 transition-colors ${
+                          isActive
+                            ? "bg-ink text-signal"
+                            : "bg-white text-ink/60 ring-1 ring-ink/15 hover:text-ink"
+                        }`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </button>
                     );
                   })}
-                </ol>
+                </nav>
+
+                <div
+                  key={active.title}
+                  className="animate-rise mt-6 flex min-h-0 flex-1 flex-col"
+                >
+                  <p className="type-mono-label text-signal">
+                    {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-3 font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink xl:text-[2rem]">
+                    {active.title}
+                  </h3>
+                  <p className="mt-4 text-lg font-medium leading-snug text-ink">
+                    {active.pitch}
+                  </p>
+                  <p className="type-body mt-4 max-w-md text-muted">{active.body}</p>
+
+                  <div className="mt-auto flex gap-2 pt-8">
+                    {items.map((item, i) => (
+                      <span
+                        key={item.title}
+                        className={`h-1 rounded-full transition-all ${
+                          i === index ? "w-8 bg-signal" : "w-2 bg-ink/15"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              <div className="lg:col-span-7">
-                <div className="rounded-xl border border-ink/10 bg-[#e8eef4] p-6 xl:p-8">
-                  <div key={`visual-${active.title}`} className="animate-rise">
+              {/* RIGHT: graphic only — sized to the stage */}
+              <div className="col-span-7 flex min-h-0 flex-col">
+                <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-ink/10 bg-[#e8eef4] p-6 xl:p-8">
+                  <div
+                    key={`visual-${active.title}`}
+                    className="animate-rise w-full max-w-xl"
+                  >
                     <Visual />
                   </div>
                 </div>
-
-                <div
-                  key={`copy-${active.title}`}
-                  className="animate-rise mt-6 rounded-xl border border-ink/10 bg-white p-5 xl:p-6"
-                >
-                  <h3 className="type-title text-ink">{active.title}</h3>
-                  <p className="mt-2 text-base font-medium leading-snug text-ink/85">
-                    {active.pitch}
-                  </p>
-                  <p className="type-body mt-3 text-muted">{active.body}</p>
-                </div>
-
-                <div className="mt-5 flex gap-2">
-                  {items.map((item, i) => (
-                    <span
-                      key={item.title}
-                      className={`h-1.5 rounded-full transition-all ${
-                        i === index ? "w-6 bg-signal" : "w-1.5 bg-ink/20"
-                      }`}
-                    />
-                  ))}
-                </div>
+                <p className="mt-3 type-nav text-ink/45">
+                  Scroll to move through each deliverable
+                </p>
               </div>
             </div>
           </div>
