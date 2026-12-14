@@ -1,7 +1,5 @@
 import { HeroBackdrop } from "./HeroBackdrop";
-import { HeroNetwork } from "./HeroNetwork";
-import { HeroTestimonials } from "./HeroTestimonials";
-import { ProductMock } from "./ProductMock";
+import { HeroRightStage } from "./HeroRightStage";
 
 export function Hero() {
   return (
@@ -13,8 +11,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col px-5 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 md:px-8 lg:pb-8 lg:pt-8">
         <div className="grid min-h-0 flex-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:overflow-hidden xl:gap-10">
-          {/* Left: copy */}
-          <div className="flex min-h-0 flex-col justify-center lg:col-span-5 xl:col-span-5">
+          <div className="flex min-h-0 flex-col justify-center lg:col-span-5">
             <p className="type-eyebrow animate-rise text-white/55">
               KarmaOps since 2023
             </p>
@@ -42,28 +39,10 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right: wheel + product + compact testimonials */}
           <div className="relative flex min-h-0 flex-col justify-center lg:col-span-7">
-            <div className="pointer-events-none absolute -right-6 top-1/2 hidden w-[min(100%,28rem)] -translate-y-1/2 opacity-80 lg:block xl:w-[32rem]">
-              <HeroNetwork className="h-auto w-full" />
-            </div>
-
-            <div className="relative z-10 mx-auto w-full max-w-md lg:ml-auto lg:mr-0 lg:max-w-lg">
-              <div className="mb-5 flex justify-center lg:hidden">
-                <HeroNetwork className="h-auto w-full max-w-[18rem] sm:max-w-[22rem]" />
-              </div>
-
-              <ProductMock />
-
-              <div className="mt-5 sm:mt-6">
-                <HeroTestimonials compact />
-              </div>
-            </div>
+            <HeroRightStage />
           </div>
         </div>
-
-        {/* Mobile-friendly horizontal testimonials already covered by compact;
-            keep nothing extra */}
       </div>
     </section>
   );
