@@ -13,8 +13,9 @@ export function Hero() {
       <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col justify-center px-6 pb-20 pt-28 md:px-8">
         <div className="animate-rise">
           <Logo size="hero" tone="onDark" />
+          <p className="type-eyebrow mt-3 text-white/55">KarmaOps since 2023</p>
         </div>
-        <h1 className="type-hero animate-rise-delay-1 mt-7 max-w-2xl text-white">
+        <h1 className="type-hero animate-rise-delay-1 mt-6 max-w-2xl text-white">
           Custom software, reporting, and AI automations for fuel distributors.
         </h1>
         <p className="type-lede animate-rise-delay-2 mt-5 max-w-xl text-white/90">
