@@ -7,7 +7,7 @@ type LogoProps = {
 
 const sizes = {
   nav: "text-[1.35rem] md:text-[1.5rem] leading-none",
-  hero: "text-[2.5rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem] leading-none",
+  hero: "text-[2.1rem] sm:text-[2.65rem] md:text-[3.15rem] lg:text-[3.5rem] leading-none",
   footer: "text-[1.15rem] leading-none",
 };
 

@@ -4,13 +4,11 @@ import { Deliverables } from "@/components/Deliverables";
 import { Engagement } from "@/components/Engagement";
 import { Hero } from "@/components/Hero";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { Stack } from "@/components/Stack";
 
 export default function Home() {
   return (
     <>
-      <SiteHeader />
       <main className="flex-1">
         <Hero />
         <Deliverables />
