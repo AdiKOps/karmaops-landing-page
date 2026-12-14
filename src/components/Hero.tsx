@@ -12,25 +12,25 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col justify-center px-6 pb-20 pt-28 md:px-8">
         <div className="animate-rise">
-          <Logo size="hero" />
+          <Logo size="hero" tone="onDark" />
         </div>
-        <h1 className="animate-rise-delay-1 mt-6 max-w-2xl font-display text-2xl font-semibold leading-tight tracking-tight text-mist sm:text-3xl md:text-4xl">
+        <h1 className="type-hero animate-rise-delay-1 mt-7 max-w-2xl text-white">
           Custom software, reporting, and AI automations for fuel distributors.
         </h1>
-        <p className="animate-rise-delay-2 mt-5 max-w-xl text-base leading-relaxed text-mist/80 md:text-lg">
+        <p className="type-lede animate-rise-delay-2 mt-5 max-w-xl text-white/90">
           You keep your process. We connect your systems and build what generic fuel
-          software never will — then you own it.
+          software never will. Then you own it.
         </p>
-        <div className="animate-rise-delay-3 mt-9 flex flex-wrap items-center gap-4">
+        <div className="animate-rise-delay-3 mt-10 flex flex-wrap items-center gap-3 sm:gap-4">
           <a
             href="#contact"
-            className="rounded-md bg-signal px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-signal-deep"
+            className="type-button rounded-md bg-signal px-5 py-3 text-ink transition-colors hover:bg-signal-deep"
           >
             Continue the conversation
           </a>
           <a
             href="#what-you-get"
-            className="rounded-md border border-mist/30 px-5 py-3 text-sm font-medium text-mist transition-colors hover:border-mist/60 hover:text-white"
+            className="type-button rounded-md border border-white/35 px-5 py-3 text-white transition-colors hover:border-white/70 hover:bg-white/5"
           >
             See exactly what you get
           </a>

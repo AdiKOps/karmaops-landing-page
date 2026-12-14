@@ -3,11 +3,11 @@ import { Logo } from "./Logo";
 export function SiteHeader() {
   return (
     <header className="absolute inset-x-0 top-0 z-20">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5 md:px-8">
-        <a href="#top" className="inline-flex items-center" aria-label="KarmaOps home">
-          <Logo size="nav" />
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-5 md:px-8">
+        <a href="#top" className="inline-flex shrink-0 items-center" aria-label="KarmaOps home">
+          <Logo size="nav" tone="onDark" />
         </a>
-        <nav className="hidden items-center gap-8 text-sm text-mist/90 md:flex">
+        <nav className="type-nav hidden items-center gap-7 text-white/85 md:flex">
           <a href="#what-you-get" className="transition-colors hover:text-white">
             What you get
           </a>
@@ -23,9 +23,10 @@ export function SiteHeader() {
         </nav>
         <a
           href="#contact"
-          className="rounded-md bg-signal px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-signal-deep"
+          className="type-button shrink-0 rounded-md bg-signal px-4 py-2.5 text-ink transition-colors hover:bg-signal-deep sm:px-5"
         >
-          Continue
+          <span className="sm:hidden">Continue</span>
+          <span className="hidden sm:inline">Continue the conversation</span>
         </a>
       </div>
     </header>

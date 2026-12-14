@@ -13,13 +13,11 @@ export function Contact() {
       />
       <div className="relative mx-auto flex w-full max-w-6xl flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-signal">
-            Next step
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-bold leading-tight md:text-5xl">
+          <p className="type-eyebrow text-signal">Next step</p>
+          <h2 className="type-display mt-4 text-white">
             You already started the conversation. Let&apos;s make it concrete.
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-mist/75">
+          <p className="type-lede mt-5 text-mist/75">
             Reply to the email, book the follow-up, or write us directly. Bring the systems
             you use today — we&apos;ll show what reporting, automation, and custom software
             look like for your operation.
@@ -27,7 +25,7 @@ export function Contact() {
         </div>
         <a
           href="mailto:info@karmaops.co?subject=Fuel%20distributor%20follow-up"
-          className="shrink-0 rounded-md bg-signal px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-signal-deep"
+          className="type-button shrink-0 rounded-md bg-signal px-6 py-3.5 text-ink transition-colors hover:bg-signal-deep"
         >
           Email info@karmaops.co
         </a>

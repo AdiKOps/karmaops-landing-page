@@ -21,13 +21,11 @@ export function Deliverables() {
   return (
     <section id="what-you-get" className="bg-paper px-6 py-20 md:px-8 md:py-28">
       <div className="mx-auto w-full max-w-6xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-teal">
-          If you landed here from our team
-        </p>
-        <h2 className="mt-4 max-w-3xl font-display text-3xl font-bold leading-tight text-ink md:text-4xl">
+        <p className="type-eyebrow text-teal">If you landed here from our team</p>
+        <h2 className="type-display mt-4 max-w-3xl text-ink">
           Here is what you are getting.
         </h2>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+        <p className="type-lede mt-5 max-w-2xl text-muted">
           KarmaOps partners with fuel distributors and marketers who already know their
           process is different. We build the layer that generic platforms leave out.
         </p>
@@ -36,17 +34,13 @@ export function Deliverables() {
           {items.map((item, index) => (
             <li
               key={item.title}
-              className="grid gap-3 border-b border-ink/10 py-9 md:grid-cols-12 md:gap-8"
+              className="grid gap-3 border-b border-ink/10 py-9 md:grid-cols-12 md:items-baseline md:gap-8"
             >
-              <span className="font-display text-sm font-semibold text-signal md:col-span-1">
+              <span className="type-mono-label text-signal md:col-span-1">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-display text-xl font-semibold text-ink md:col-span-4 md:text-2xl">
-                {item.title}
-              </h3>
-              <p className="text-base leading-relaxed text-muted md:col-span-7 md:text-lg">
-                {item.body}
-              </p>
+              <h3 className="type-title text-ink md:col-span-4">{item.title}</h3>
+              <p className="type-body text-muted md:col-span-7">{item.body}</p>
             </li>
           ))}
         </ol>

@@ -1,39 +1,31 @@
 type LogoProps = {
   className?: string;
-  /** Larger wordmark for hero */
   size?: "nav" | "hero" | "footer";
+  /** Dark surfaces need a brighter Karma blue for contrast */
+  tone?: "onDark" | "onLight";
 };
 
 const sizes = {
-  nav: "h-7 w-auto md:h-8",
-  hero: "h-12 w-auto sm:h-14 md:h-16 lg:h-20",
-  footer: "h-6 w-auto",
+  nav: "text-[1.35rem] md:text-[1.5rem] leading-none",
+  hero: "text-[2.5rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem] leading-none",
+  footer: "text-[1.15rem] leading-none",
 };
 
-export function Logo({ className = "", size = "nav" }: LogoProps) {
+export function Logo({
+  className = "",
+  size = "nav",
+  tone = "onDark",
+}: LogoProps) {
+  const karma = tone === "onDark" ? "#5B8DEF" : "#0B3D91";
+  const ops = "#F5A623";
+
   return (
-    <svg
-      className={`${sizes[size]} ${className}`}
-      viewBox="0 0 520 96"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
+    <span
+      className={`font-display inline-flex items-baseline font-bold tracking-[-0.04em] ${sizes[size]} ${className}`}
       aria-label="KarmaOps"
     >
-      <title>KarmaOps</title>
-      <text
-        x="0"
-        y="72"
-        className="font-display"
-        style={{
-          fontFamily: "var(--font-syne), Arial Black, Helvetica Neue, Arial, sans-serif",
-          fontSize: 72,
-          fontWeight: 800,
-          letterSpacing: "-0.04em",
-        }}
-      >
-        <tspan fill="#0B3D91">Karma</tspan>
-        <tspan fill="#F5A623">Ops</tspan>
-      </text>
-    </svg>
+      <span style={{ color: karma }}>Karma</span>
+      <span style={{ color: ops }}>Ops</span>
+    </span>
   );
 }
