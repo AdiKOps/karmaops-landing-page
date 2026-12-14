@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { HeroNetwork } from "./HeroNetwork";
 import { ProductMock } from "./ProductMock";
 
@@ -44,56 +43,36 @@ function Testimonial({
   );
 }
 
-export function HeroRightStage() {
-  const [index, setIndex] = useState(0);
-  const [reduceMotion, setReduceMotion] = useState(false);
+type HeroRightStageProps = {
+  index: number;
+  onIndexChange?: (index: number) => void;
+};
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduceMotion(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const id = window.setInterval(() => {
-      setIndex((current) => (current + 1) % slides.length);
-    }, 5200);
-    return () => window.clearInterval(id);
-  }, [reduceMotion]);
-
-  const active = slides[index];
+export function HeroRightStage({ index, onIndexChange }: HeroRightStageProps) {
+  const active = slides[index] ?? slides[0];
 
   return (
     <div className="relative mx-auto w-full max-w-md lg:ml-auto lg:mr-0 lg:max-w-lg">
       <div className="relative min-h-[22rem] sm:min-h-[24rem] lg:min-h-[26rem]">
-        {/* Slide A: product + testimonial */}
         <div
-          className={`absolute inset-0 flex flex-col justify-center transition-all duration-700 ease-out ${
+          className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-out ${
             index === 0
               ? "z-10 translate-y-0 opacity-100"
-              : "z-0 translate-y-3 opacity-0 pointer-events-none"
+              : "pointer-events-none z-0 translate-y-3 opacity-0"
           }`}
           aria-hidden={index !== 0}
         >
           <ProductMock />
           <div className="mt-5 sm:mt-6">
-            <Testimonial
-              quote={slides[0].quote}
-              who={slides[0].who}
-              where={slides[0].where}
-            />
+            <Testimonial {...slides[0]} />
           </div>
         </div>
 
-        {/* Slide B: wheel + testimonial */}
         <div
-          className={`absolute inset-0 flex flex-col justify-center transition-all duration-700 ease-out ${
+          className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-out ${
             index === 1
               ? "z-10 translate-y-0 opacity-100"
-              : "z-0 -translate-y-3 opacity-0 pointer-events-none"
+              : "pointer-events-none z-0 -translate-y-3 opacity-0"
           }`}
           aria-hidden={index !== 1}
         >
@@ -101,11 +80,7 @@ export function HeroRightStage() {
             <HeroNetwork className="h-auto w-full max-w-[18rem] sm:max-w-[22rem] lg:max-w-[26rem]" />
           </div>
           <div className="mt-4 sm:mt-5">
-            <Testimonial
-              quote={slides[1].quote}
-              who={slides[1].who}
-              where={slides[1].where}
-            />
+            <Testimonial {...slides[1]} />
           </div>
         </div>
       </div>
@@ -117,7 +92,7 @@ export function HeroRightStage() {
             type="button"
             aria-label={`Show ${slide.id === "product" ? "product" : "connections"}`}
             aria-current={i === index}
-            onClick={() => setIndex(i)}
+            onClick={() => onIndexChange?.(i)}
             className={`h-1.5 rounded-full transition-all ${
               i === index ? "w-6 bg-signal" : "w-1.5 bg-white/30 hover:bg-white/50"
             }`}
