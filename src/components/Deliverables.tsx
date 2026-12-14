@@ -14,6 +14,7 @@ const items = [
     pitch:
       "Stop renting a compromise. Get systems shaped to your yards, your contracts, your exceptions.",
     body: "Generic fuel platforms force your team into someone else’s workflow. KarmaOps builds around how you already win — then you own the code, the roadmap, and the upside. When the field changes, you don’t wait on a vendor queue. You ship the next feature with a dedicated engineering team that already knows your operation.",
+    caption: "Built for you · Owned by you",
     Visual: OwnSoftwareVisual,
   },
   {
@@ -21,6 +22,7 @@ const items = [
     pitch:
       "The numbers your Monday meeting actually needs — not another dashboard nobody opens.",
     body: "Gallons, margin, inventory, terminal tickets, cardlock exceptions — surfaced the way your controllers and dispatch leads already think. If a report doesn’t drive a decision on the yard, we don’t build it. If it does, it lands in front of the right people without another export marathon.",
+    caption: "Gallons · margin · exceptions",
     Visual: ReportingVisual,
   },
   {
@@ -28,6 +30,7 @@ const items = [
     pitch:
       "Move work between dispatch, pricing, accounting, and tanks without the copy-paste tax.",
     body: "The expensive part of fuel distribution isn’t one system — it’s the hand-offs. We automate the repetitive glue: mismatched loads, late exceptions, pricing updates, reconciliation chases. Your people stay on the calls and decisions that need judgment. The busywork runs in the background.",
+    caption: "Multi-department hand-offs",
     Visual: AutomationVisual,
   },
   {
@@ -35,6 +38,7 @@ const items = [
     pitch:
       "Keep the stack you already pay for. Make it behave like one operation.",
     body: "ERP, tank monitoring, telematics, dispatch, pricing feeds, terminal data, HRIS, cardlock, commercial networks — connected to your process, not replaced overnight. One picture of the business. Fewer tabs. Fewer “which spreadsheet is truth?” conversations. That’s the layer distributors feel in the first 90 days.",
+    caption: "One process across your stack",
     Visual: ConnectedVisual,
   },
 ];
@@ -120,13 +124,15 @@ export function Deliverables() {
                   </p>
                   <p className="type-body mt-3 text-muted">{item.body}</p>
                 </div>
-                <div className="rounded-xl border border-ink/10 bg-[#e8eef4] p-4">
+                <div className="rounded-xl border border-ink/10 bg-[#e8eef4] p-4 pb-5">
                   <StepVisual />
+                  <p className="mt-3 text-center text-sm text-muted">{item.caption}</p>
                 </div>
               </div>
             );
           })}
         </div>
+
       </div>
 
       {/* Desktop: sticky + teleprompter text */}
@@ -211,17 +217,43 @@ export function Deliverables() {
               </div>
 
               <div className="col-span-7 flex min-h-0 flex-col">
-                <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-ink/10 bg-[#e8eef4] p-6 xl:p-8">
-                  <div
-                    className="w-full max-w-xl will-change-transform"
-                    style={lineStyle(Math.max(local, 0.15), 0.08, 0.35)}
-                  >
-                    <Visual />
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-[#e8eef4]">
+                  <div className="flex min-h-0 flex-1 items-center justify-center p-6 xl:p-8">
+                    <div
+                      className="w-full max-w-xl will-change-transform"
+                      style={lineStyle(Math.max(local, 0.15), 0.08, 0.35)}
+                    >
+                      <Visual />
+                    </div>
                   </div>
+                  <p className="shrink-0 border-t border-ink/10 px-6 py-3 text-sm text-muted">
+                    {active.caption}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Section CTA — sits after the scroll story, before the next band */}
+      <div className="border-t border-ink/10 bg-paper">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-5 px-5 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:px-8 md:py-14">
+          <div className="max-w-xl">
+            <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink md:text-2xl">
+              See what this looks like on your operation.
+            </h3>
+            <p className="mt-2 text-muted">
+              Bring the systems you already use. We’ll show reporting, automation, and
+              software ownership in concrete terms.
+            </p>
+          </div>
+          <a
+            href="#contact"
+            className="type-button shrink-0 rounded-md bg-signal px-5 py-3 text-ink transition-colors hover:bg-signal-deep"
+          >
+            Continue the conversation
+          </a>
         </div>
       </div>
     </section>
