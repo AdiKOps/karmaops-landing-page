@@ -2,8 +2,8 @@ import { Logo } from "./Logo";
 
 export function SiteHeader() {
   return (
-    <header className="absolute inset-x-0 top-0 z-20">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-5 md:px-8">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a121c]/90 backdrop-blur-md">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6 md:px-8">
         <a href="#top" className="inline-flex shrink-0 items-center" aria-label="KarmaOps home">
           <Logo size="nav" tone="onDark" />
         </a>

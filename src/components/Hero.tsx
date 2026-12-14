@@ -1,29 +1,21 @@
 import { HeroBackdrop } from "./HeroBackdrop";
-import { HeroNetwork } from "./HeroNetwork";
 import { HeroTestimonials } from "./HeroTestimonials";
-import { Logo } from "./Logo";
 import { ProductMock } from "./ProductMock";
-import { SiteHeader } from "./SiteHeader";
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden text-white lg:h-[100svh] lg:min-h-[640px]"
+      className="relative isolate overflow-hidden text-white lg:h-[calc(100svh-3.75rem)] lg:min-h-[580px]"
     >
       <HeroBackdrop />
-      <SiteHeader />
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col px-5 pb-10 pt-24 sm:px-6 sm:pb-12 sm:pt-28 md:px-8 lg:pb-8 lg:pt-24">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col px-5 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 md:px-8 lg:pb-8 lg:pt-8">
         <div className="grid min-h-0 flex-1 gap-8 lg:grid-cols-12 lg:gap-10 lg:overflow-hidden">
-          {/* Left: copy + product */}
           <div className="flex min-h-0 flex-col justify-center lg:col-span-6 xl:col-span-5">
-            <div className="animate-rise">
-              <Logo size="hero" tone="onDark" />
-              <p className="type-eyebrow mt-2.5 text-white/55 sm:mt-3">
-                KarmaOps since 2023
-              </p>
-            </div>
+            <p className="type-eyebrow animate-rise text-white/55">
+              KarmaOps since 2023
+            </p>
             <h1 className="type-hero animate-rise-delay-1 mt-4 max-w-xl text-white sm:mt-5">
               Custom software, reporting, and AI automations for fuel distributors.
             </h1>
@@ -51,13 +43,8 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right: network + scrolling testimonials */}
-          <div className="relative flex min-h-0 flex-col lg:col-span-6 xl:col-span-7">
-            <div className="relative mb-5 flex justify-center sm:mb-6 lg:absolute lg:inset-0 lg:mb-0 lg:items-center lg:justify-end lg:pr-2">
-              <HeroNetwork className="h-auto w-full max-w-[22rem] opacity-95 sm:max-w-[26rem] lg:max-w-[30rem] xl:max-w-[34rem]" />
-            </div>
-
-            <div className="relative z-10 min-h-[9.5rem] sm:min-h-[11rem] lg:ml-auto lg:h-full lg:w-[min(100%,24rem)] lg:rounded-lg lg:bg-[#0a121c]/72 lg:px-4 lg:backdrop-blur-[2px] xl:w-[26rem]">
+          <div className="relative flex min-h-0 flex-col justify-center lg:col-span-6 xl:col-span-7">
+            <div className="relative z-10 min-h-[10rem] sm:min-h-[12rem] lg:ml-auto lg:h-[min(100%,34rem)] lg:w-[min(100%,26rem)] xl:w-[28rem]">
               <HeroTestimonials />
             </div>
 
